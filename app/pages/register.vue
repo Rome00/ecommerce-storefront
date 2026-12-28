@@ -1,6 +1,3 @@
-<script setup lang="ts">
-useHead({ title: 'Sign up' })
-</script>
 <template>
   <ShopAuthForm
     title="Sign up"
@@ -10,3 +7,6 @@ useHead({ title: 'Sign up' })
     <NuxtLink to="/login">Sign in</NuxtLink>
   </ShopAuthForm>
 </template>
+<script setup lang="ts">
+useHead({ title: 'Sign up' })
+</script>

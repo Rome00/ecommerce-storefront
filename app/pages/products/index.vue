@@ -1,8 +1,3 @@
-<script setup lang="ts">
-import { categories, products } from '~/data/catalog'
-const route = useRoute()
-useHead({ title: 'Shop' })
-</script>
 <template>
   <div class="grid gap-8 md:grid-cols-[200px_1fr]">
     <aside>
@@ -32,3 +27,8 @@ useHead({ title: 'Shop' })
     </section>
   </div>
 </template>
+<script setup lang="ts">
+import { categories, products } from '~/data/catalog'
+const route = useRoute()
+useHead({ title: 'Shop' })
+</script>

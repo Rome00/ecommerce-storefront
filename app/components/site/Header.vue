@@ -1,15 +1,3 @@
-<script setup lang="ts">
-import {
-  ShoppingCartIcon,
-  HeartIcon,
-  UserIcon,
-  MagnifyingGlassIcon,
-  MapPinIcon,
-  ArrowsRightLeftIcon,
-  ChatBubbleLeftRightIcon,
-  PhoneIcon,
-} from '@heroicons/vue/24/outline'
-</script>
 <template>
   <header class="border-b border-line">
     <div class="bg-ink text-white">
@@ -66,3 +54,15 @@ import {
     </nav>
   </header>
 </template>
+<script setup lang="ts">
+import {
+  ShoppingCartIcon,
+  HeartIcon,
+  UserIcon,
+  MagnifyingGlassIcon,
+  MapPinIcon,
+  ArrowsRightLeftIcon,
+  ChatBubbleLeftRightIcon,
+  PhoneIcon,
+} from '@heroicons/vue/24/outline'
+</script>

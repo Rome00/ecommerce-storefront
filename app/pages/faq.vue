@@ -1,6 +1,3 @@
-<script setup lang="ts">
-useHead({ title: 'Frequently asked questions' })
-</script>
 <template>
   <section class="panel space-y-6">
     <h1>Frequently asked questions</h1>
@@ -8,3 +5,6 @@ useHead({ title: 'Frequently asked questions' })
     <div><NuxtLink class="text-brand" to="/products">Browse products →</NuxtLink></div>
   </section>
 </template>
+<script setup lang="ts">
+useHead({ title: 'Frequently asked questions' })
+</script>

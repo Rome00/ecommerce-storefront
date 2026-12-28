@@ -9,7 +9,9 @@
     "postinstall": "nuxt prepare",
     "typecheck": "nuxt typecheck",
     "format": "oxfmt app nuxt.config.ts tsconfig.json package.json",
-    "format:check": "oxfmt --check app nuxt.config.ts tsconfig.json package.json"
+    "format:check": "oxfmt --check app nuxt.config.ts tsconfig.json package.json",
+    "lint": "eslint app",
+    "lint:eslint": "eslint app --fix"
   },
   "dependencies": {
     "@fontsource/public-sans": "^6.0.1",
@@ -22,9 +24,13 @@
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
+    "@typescript-eslint/parser": "^8.77.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-vue": "^10.14.0",
     "oxfmt": "^0.82.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3",
+    "vue-eslint-parser": "^10.5.1",
     "vue-tsc": "^3.4.5"
   }
 }

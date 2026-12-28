@@ -1,6 +1,3 @@
-<script setup lang="ts">
-useHead({ title: 'Latest news' })
-</script>
 <template>
   <section class="panel space-y-6">
     <h1>Latest news</h1>
@@ -8,3 +5,6 @@ useHead({ title: 'Latest news' })
     <div><NuxtLink class="text-brand" to="/products">Browse products →</NuxtLink></div>
   </section>
 </template>
+<script setup lang="ts">
+useHead({ title: 'Latest news' })
+</script>

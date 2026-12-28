@@ -1,7 +1,3 @@
-<script setup lang="ts">
-import type { Product } from '~/data/catalog'
-defineProps<{ product: Product }>()
-</script>
 <template>
   <NuxtLink
     :to="product.href"
@@ -18,3 +14,7 @@ defineProps<{ product: Product }>()
     <strong class="text-brand">${{ product.price }}</strong>
   </NuxtLink>
 </template>
+<script setup lang="ts">
+import type { Product } from '~/data/catalog'
+defineProps<{ product: Product }>()
+</script>

@@ -1,7 +1,3 @@
-<script setup lang="ts">
-definePageMeta({ layout: 'account' })
-useHead({ title: 'My account' })
-</script>
 <template>
   <section class="panel">
     <h1>My account</h1>
@@ -9,3 +5,7 @@ useHead({ title: 'My account' })
     <UiButton to="/account/orders">Order history</UiButton>
   </section>
 </template>
+<script setup lang="ts">
+definePageMeta({ layout: 'account' })
+useHead({ title: 'My account' })
+</script>

@@ -1,6 +1,3 @@
-<script setup lang="ts">
-import { products } from '~/data/catalog'
-</script>
 <template>
   <aside class="panel space-y-5">
     <h2>Order summary</h2>
@@ -11,3 +8,6 @@ import { products } from '~/data/catalog'
     <slot />
   </aside>
 </template>
+<script setup lang="ts">
+import { products } from '~/data/catalog'
+</script>

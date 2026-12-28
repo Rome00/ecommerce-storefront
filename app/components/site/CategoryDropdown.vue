@@ -1,51 +1,3 @@
-<script setup lang="ts">
-import { ChevronDownIcon, ChevronRightIcon } from '@heroicons/vue/24/outline'
-import { categories, products } from '~/data/catalog'
-
-const open = ref(false)
-const expanded = ref(false)
-const phones = products.filter((p) => p.category === 'Smartphones')
-const brands = [...new Set(phones.map((p) => p.brand).filter(Boolean))]
-const offer = phones[1]
-watch(open, () => {
-  expanded.value = false
-})
-const container = ref<HTMLElement>()
-const trigger = ref<HTMLButtonElement>()
-const route = useRoute()
-
-function windowHasHover() {
-  return window.matchMedia('(min-width: 1024px) and (hover: hover)').matches
-}
-
-function closeOutside(event: Event) {
-  if (event.target instanceof Node && !container.value?.contains(event.target)) {
-    open.value = false
-  }
-}
-
-function dismiss() {
-  if (!open.value) return
-  open.value = false
-  trigger.value?.focus()
-}
-
-onMounted(() => {
-  document.addEventListener('pointerdown', closeOutside)
-  document.addEventListener('focusin', closeOutside)
-})
-onBeforeUnmount(() => {
-  document.removeEventListener('pointerdown', closeOutside)
-  document.removeEventListener('focusin', closeOutside)
-})
-watch(
-  () => route.fullPath,
-  () => {
-    open.value = false
-  },
-)
-</script>
-
 <template>
   <div ref="container" class="relative shrink-0" @keydown.esc="dismiss">
     <button
@@ -164,3 +116,51 @@ watch(
     </div>
   </div>
 </template>
+
+<script setup lang="ts">
+import { ChevronDownIcon, ChevronRightIcon } from '@heroicons/vue/24/outline'
+import { categories, products } from '~/data/catalog'
+
+const open = ref(false)
+const expanded = ref(false)
+const phones = products.filter((p) => p.category === 'Smartphones')
+const brands = [...new Set(phones.map((p) => p.brand).filter(Boolean))]
+const offer = phones[1]
+watch(open, () => {
+  expanded.value = false
+})
+const container = ref<HTMLElement>()
+const trigger = ref<HTMLButtonElement>()
+const route = useRoute()
+
+function windowHasHover() {
+  return window.matchMedia('(min-width: 1024px) and (hover: hover)').matches
+}
+
+function closeOutside(event: Event) {
+  if (event.target instanceof Node && !container.value?.contains(event.target)) {
+    open.value = false
+  }
+}
+
+function dismiss() {
+  if (!open.value) return
+  open.value = false
+  trigger.value?.focus()
+}
+
+onMounted(() => {
+  document.addEventListener('pointerdown', closeOutside)
+  document.addEventListener('focusin', closeOutside)
+})
+onBeforeUnmount(() => {
+  document.removeEventListener('pointerdown', closeOutside)
+  document.removeEventListener('focusin', closeOutside)
+})
+watch(
+  () => route.fullPath,
+  () => {
+    open.value = false
+  },
+)
+</script>

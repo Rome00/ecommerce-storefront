@@ -1,10 +1,3 @@
-<script setup lang="ts">
-import { products } from '~/data/catalog'
-definePageMeta({ key: (route) => route.path })
-const product = products.find((p) => p.slug === useRoute().params.slug)
-if (!product) throw createError({ statusCode: 404, statusMessage: 'Product not found' })
-useHead({ title: product.name })
-</script>
 <template>
   <section v-if="product" class="grid items-center gap-10 md:grid-cols-2">
     <img :src="product.image" :alt="product.name" class="panel w-full max-h-120 object-contain" />
@@ -16,3 +9,10 @@ useHead({ title: product.name })
     </div>
   </section>
 </template>
+<script setup lang="ts">
+import { products } from '~/data/catalog'
+definePageMeta({ key: (route) => route.path })
+const product = products.find((p) => p.slug === useRoute().params.slug)
+if (!product) throw createError({ statusCode: 404, statusMessage: 'Product not found' })
+useHead({ title: product.name })
+</script>

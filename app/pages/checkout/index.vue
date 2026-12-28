@@ -1,6 +1,3 @@
-<script setup lang="ts">
-useHead({ title: 'Checkout' })
-</script>
 <template>
   <div class="grid items-start gap-6 lg:grid-cols-[2fr_1fr]">
     <section class="panel">
@@ -25,3 +22,6 @@ useHead({ title: 'Checkout' })
     <ShopSummary><UiButton disabled>Place order</UiButton></ShopSummary>
   </div>
 </template>
+<script setup lang="ts">
+useHead({ title: 'Checkout' })
+</script>
