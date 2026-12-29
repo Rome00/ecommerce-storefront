@@ -5,7 +5,6 @@
     action="Sign in"
     :pending="pending"
     :errors="errors"
-    :message="message"
     @submit="handleSubmit"
   >
     <template #before-submit>
@@ -22,11 +21,13 @@
 useHead({ title: 'Sign in' })
 const auth = useAuthStore()
 const remember = ref(false)
-const { pending, errors, message, handleSubmit } = useAuthForm((values) =>
-  auth.login({
-    email: values.email?.trim() ?? '',
-    password: values.password ?? '',
-    remember: remember.value,
-  }),
+const { pending, errors, handleSubmit } = useAuthForm(
+  (values) =>
+    auth.login({
+      email: values.email?.trim() ?? '',
+      password: values.password ?? '',
+      remember: remember.value,
+    }),
+  'Welcome back! You’re signed in.',
 )
 </script>

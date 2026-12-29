@@ -1,10 +1,7 @@
 <template>
-  <section class="panel space-y-6">
-    <h1>Wishlist</h1>
-    <p class="text-muted">Your wishlist is empty.</p>
-    <div><NuxtLink class="text-brand" to="/products">Browse products →</NuxtLink></div>
-  </section>
+  <div class="my-5 md:my-10"><ShopLineItems :items="products.slice(0, 5)" wishlist /></div>
 </template>
 <script setup lang="ts">
+import { products } from '~/data/catalog'
 useHead({ title: 'Wishlist' })
 </script>

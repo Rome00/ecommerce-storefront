@@ -5,7 +5,6 @@
     action="Sign up"
     :pending="pending"
     :errors="errors"
-    :message="message"
     @submit="handleSubmit"
   >
     <NuxtLink to="/login">Sign in</NuxtLink>
@@ -14,12 +13,14 @@
 <script setup lang="ts">
 useHead({ title: 'Sign up' })
 const auth = useAuthStore()
-const { pending, errors, message, handleSubmit } = useAuthForm((values) =>
-  auth.register({
-    name: values.name?.trim() ?? '',
-    email: values.email?.trim() ?? '',
-    password: values.password ?? '',
-    password_confirmation: values.password_confirmation ?? '',
-  }),
+const { pending, errors, handleSubmit } = useAuthForm(
+  (values) =>
+    auth.register({
+      name: values.name?.trim() ?? '',
+      email: values.email?.trim() ?? '',
+      password: values.password ?? '',
+      password_confirmation: values.password_confirmation ?? '',
+    }),
+  'Your account has been created.',
 )
 </script>

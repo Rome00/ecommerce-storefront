@@ -23,7 +23,6 @@
       </p>
     </div>
     <slot name="before-submit" />
-    <p v-if="message" role="alert" class="text-sm text-red-700">{{ message }}</p>
 
     <UiButton :disabled="pending" type="submit" class="w-full">
       {{ pending ? 'Please wait…' : action }}
@@ -44,7 +43,6 @@ const props = defineProps<{
   action: string
   pending?: boolean
   errors?: Record<string, string[]>
-  message?: string
 }>()
 
 const emit = defineEmits<{

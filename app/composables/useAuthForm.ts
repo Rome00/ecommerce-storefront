@@ -2,15 +2,17 @@ import { FetchError } from 'ofetch'
 
 type ValidationResponse = { message?: string; errors?: Record<string, string[]> }
 
-export function useAuthForm(submit: (values: Record<string, string>) => Promise<void>) {
+export function useAuthForm(
+  submit: (values: Record<string, string>) => Promise<void>,
+  successMessage: string,
+) {
   const pending = ref(false)
   const errors = ref<Record<string, string[]>>({})
-  const message = ref('')
+  const toast = useToastStore()
 
   async function handleSubmit(values: Record<string, string>) {
     if (pending.value) return
     pending.value = true
-    message.value = ''
     errors.value = {}
     try {
       await submit(values)
@@ -18,17 +20,18 @@ export function useAuthForm(submit: (values: Record<string, string>) => Promise<
       if (error instanceof FetchError && error.status === 422) {
         const data: ValidationResponse = error.data ?? {}
         errors.value = data.errors ?? {}
-        if (!Object.keys(errors.value).length) message.value = data.message || 'Check your details.'
+        if (!Object.keys(errors.value).length) toast.error(data.message || 'Check your details.')
       } else if (error instanceof FetchError && error.status === 419) {
-        message.value = 'Your session expired. Please try again.'
+        toast.warning('Your session expired. Please try again.')
       } else {
-        message.value = 'Unable to reach the account service. Please try again.'
+        toast.error('Unable to reach the account service. Please try again.')
       }
       return
     } finally {
       pending.value = false
     }
+    toast.success(successMessage)
     await navigateTo('/account', { replace: true })
   }
-  return { pending, errors, message, handleSubmit }
+  return { pending, errors, handleSubmit }
 }

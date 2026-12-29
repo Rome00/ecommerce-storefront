@@ -1,8 +1,12 @@
 <template>
-  <section class="panel space-y-6">
+  <section class="space-y-5">
     <h1>Addresses</h1>
-    <!-- Static route shell -->
-    <div><NuxtLink class="text-brand" to="/products">Browse products →</NuxtLink></div>
+    <div class="grid gap-5 xl:grid-cols-2">
+      <section v-for="type in ['Billing', 'Shipping']" :key="type" class="panel space-y-5">
+        <h2 class="text-lg">{{ type }} address</h2>
+        <ShopAddressFields /><UiButton disabled>Save address</UiButton>
+      </section>
+    </div>
   </section>
 </template>
 <script setup lang="ts">
