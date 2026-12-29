@@ -59,10 +59,15 @@
     </div>
   </section>
   <div class="mt-16 mb-6 flex items-center justify-between">
-    <h2>Best Deals</h2>
+    <h2>Recently Updated</h2>
     <NuxtLink to="/products" class="font-semibold text-brand">Browse all products →</NuxtLink>
   </div>
-  <ShopProductGrid :items="products.slice(0, 4)" />
+  <p v-if="error" role="alert">
+    Could not load products.
+    <button class="text-brand underline" @click="refresh()">Try again</button>
+  </p>
+  <ShopProductGrid v-else-if="cards.length" :items="cards.slice(0, 4)" />
+  <p v-else>No products available yet.</p>
   <h2 class="mt-16 mb-6 text-center">Shop by Category</h2>
   <div class="grid grid-cols-2 gap-4 md:grid-cols-4">
     <NuxtLink
@@ -78,10 +83,11 @@
       />{{ category }}
     </NuxtLink>
   </div>
-  <h2 class="mt-16 mb-6">Featured Products</h2>
-  <ShopProductGrid :items="products.slice(4)" />
+  <h2 v-if="cards.length > 4" class="mt-16 mb-6">More Products</h2>
+  <ShopProductGrid v-if="cards.length > 4" :items="cards.slice(4)" />
 </template>
 <script setup lang="ts">
+import type { ProductPage } from '~/interfaces/Product'
 import { products, categories } from '~/data/catalog'
 import {
   TruckIcon,
@@ -90,6 +96,11 @@ import {
   ChatBubbleLeftRightIcon,
 } from '@heroicons/vue/24/outline'
 useHead({ title: 'Electronics store' })
+const api = useApi()
+const { data, error, refresh } = await useAsyncData('home-products', () =>
+  api.get<ProductPage>(API_PATHS.PRODUCTS.LIST, { params: { per_page: 8 } }),
+)
+const cards = computed(() => data.value?.data.map(catalogCard) ?? [])
 const [hero, phone, audio] = products
 const services = [
   { icon: TruckIcon, title: 'Fastest delivery', detail: 'Delivery in 24 hours' },

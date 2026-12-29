@@ -43,7 +43,7 @@ export const products = [
 ].map((product) => ({
   ...product,
   image: '/demo/' + product.slug + '.webp',
-  href: '/products/' + product.slug,
+  href: '/products?search=' + encodeURIComponent(product.name),
 }))
 export type Product = (typeof products)[number]
 export const categories = [...new Set(products.map((p) => p.category))]

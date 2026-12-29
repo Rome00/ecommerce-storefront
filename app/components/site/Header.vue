@@ -19,15 +19,22 @@
       </div>
       <div class="wrap flex flex-wrap items-center justify-between gap-4 py-5 lg:gap-12">
         <SiteLogo />
-        <div class="relative order-last w-full md:order-none md:max-w-xl md:flex-1">
+        <form
+          action="/products"
+          class="relative order-last w-full md:order-none md:max-w-xl md:flex-1"
+        >
           <input
             type="search"
+            name="search"
+            maxlength="255"
             aria-label="Search products"
             placeholder="Search for anything..."
             class="field h-12 pr-12 pl-5"
           />
-          <MagnifyingGlassIcon class="absolute top-3 right-4 size-6 text-ink" />
-        </div>
+          <button aria-label="Search" class="absolute top-3 right-4 cursor-pointer text-ink">
+            <MagnifyingGlassIcon class="size-6" />
+          </button>
+        </form>
         <nav class="flex gap-4 md:gap-6" aria-label="Shopping">
           <NuxtLink to="/cart" aria-label="Shopping cart"
             ><ShoppingCartIcon class="size-7"

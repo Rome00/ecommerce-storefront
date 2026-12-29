@@ -4,6 +4,7 @@ export const API_PATHS = {
     LOGIN: 'login',
     REGISTER: 'register',
     FORGOT_PASSWORD: 'forgot-password',
+    RESEND_VERIFICATION: 'email/verify/resend',
     RESET_PASSWORD: 'reset-password',
     LOGOUT: 'logout',
     ME: 'user',
