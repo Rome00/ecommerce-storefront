@@ -1,6 +1,6 @@
 <template>
   <NuxtLayout name="default">
-    <div class="grid items-start gap-6 md:grid-cols-[240px_1fr]">
+    <div class="grid items-start gap-6 md:grid-cols-[240px_minmax(0,1fr)]">
       <nav class="grid rounded border border-line py-3">
         <NuxtLink
           v-for="(label, path) in {
@@ -20,8 +20,35 @@
           class="px-6 py-3 hover:underline"
           >{{ label }}</NuxtLink
         >
+        <button
+          type="button"
+          :disabled="pending"
+          class="cursor-pointer px-6 py-3 text-left text-brand hover:underline"
+          @click="signOut"
+        >
+          {{ pending ? 'Signing out…' : 'Sign out' }}
+        </button>
       </nav>
       <slot />
     </div>
   </NuxtLayout>
 </template>
+<script setup lang="ts">
+const auth = useAuthStore()
+const pending = ref(false)
+const toast = useToastStore()
+async function signOut() {
+  if (pending.value) return
+  pending.value = true
+  try {
+    await auth.logout()
+  } catch {
+    toast.error('Could not sign out. Try again.')
+    return
+  } finally {
+    pending.value = false
+  }
+  toast.success('You’re signed out.')
+  await navigateTo('/login', { replace: true })
+}
+</script>

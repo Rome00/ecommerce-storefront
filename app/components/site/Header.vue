@@ -1,15 +1,3 @@
-<script setup lang="ts">
-import {
-  ShoppingCartIcon,
-  HeartIcon,
-  UserIcon,
-  MagnifyingGlassIcon,
-  MapPinIcon,
-  ArrowsRightLeftIcon,
-  ChatBubbleLeftRightIcon,
-  PhoneIcon,
-} from '@heroicons/vue/24/outline'
-</script>
 <template>
   <header class="border-b border-line">
     <div class="bg-ink text-white">
@@ -45,7 +33,7 @@ import {
             ><ShoppingCartIcon class="size-7"
           /></NuxtLink>
           <NuxtLink to="/wishlist" aria-label="Wishlist"><HeartIcon class="size-7" /></NuxtLink>
-          <NuxtLink to="/login" aria-label="Sign in"><UserIcon class="size-7" /></NuxtLink>
+          <NuxtLink to="/account" aria-label="My account"><UserIcon class="size-7" /></NuxtLink>
         </nav>
       </div>
     </div>
@@ -66,3 +54,15 @@ import {
     </nav>
   </header>
 </template>
+<script setup lang="ts">
+import {
+  ShoppingCartIcon,
+  HeartIcon,
+  UserIcon,
+  MagnifyingGlassIcon,
+  MapPinIcon,
+  ArrowsRightLeftIcon,
+  ChatBubbleLeftRightIcon,
+  PhoneIcon,
+} from '@heroicons/vue/24/outline'
+</script>

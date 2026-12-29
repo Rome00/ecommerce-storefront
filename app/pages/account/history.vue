@@ -1,11 +1,12 @@
+<template>
+  <section class="min-w-0 space-y-5">
+    <h1>Browsing history</h1>
+    <p class="text-muted">Preview · Sample products</p>
+    <ShopProductGrid :items="products.slice(0, 4)" />
+  </section>
+</template>
 <script setup lang="ts">
+import { products } from '~/data/catalog'
 definePageMeta({ layout: 'account' })
 useHead({ title: 'Browsing history' })
 </script>
-<template>
-  <section class="panel space-y-6">
-    <h1>Browsing history</h1>
-    <!-- Static route shell -->
-    <div><NuxtLink class="text-brand" to="/products">Browse products →</NuxtLink></div>
-  </section>
-</template>

@@ -1,7 +1,3 @@
-<script setup lang="ts">
-definePageMeta({ layout: 'account' })
-useHead({ title: 'Account settings' })
-</script>
 <template>
   <section class="panel space-y-6">
     <h1>Account settings</h1>
@@ -11,3 +7,7 @@ useHead({ title: 'Account settings' })
     <div><NuxtLink class="text-brand" to="/products">Browse products →</NuxtLink></div>
   </section>
 </template>
+<script setup lang="ts">
+definePageMeta({ layout: 'account' })
+useHead({ title: 'Account settings' })
+</script>

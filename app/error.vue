@@ -1,7 +1,3 @@
-<script setup lang="ts">
-import type { NuxtError } from '#app'
-defineProps<{ error: NuxtError }>()
-</script>
 <template>
   <main class="grid min-h-screen place-content-center gap-6 text-center">
     <p class="text-7xl font-bold text-brand">{{ error.statusCode }}</p>
@@ -9,3 +5,7 @@ defineProps<{ error: NuxtError }>()
     <button class="cta" @click="clearError({ redirect: '/' })">Back to home</button>
   </main>
 </template>
+<script setup lang="ts">
+import type { NuxtError } from '#app'
+defineProps<{ error: NuxtError }>()
+</script>

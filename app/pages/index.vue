@@ -1,20 +1,3 @@
-<script setup lang="ts">
-import { products, categories } from '~/data/catalog'
-import {
-  TruckIcon,
-  TrophyIcon,
-  CreditCardIcon,
-  ChatBubbleLeftRightIcon,
-} from '@heroicons/vue/24/outline'
-useHead({ title: 'Electronics store' })
-const [hero, phone, audio] = products
-const services = [
-  { icon: TruckIcon, title: 'Fastest delivery', detail: 'Delivery in 24 hours' },
-  { icon: TrophyIcon, title: '24 hours return', detail: '100% money-back guarantee' },
-  { icon: CreditCardIcon, title: 'Secure payment', detail: 'Your money is safe' },
-  { icon: ChatBubbleLeftRightIcon, title: 'Support 24/7', detail: 'Live contact and messages' },
-]
-</script>
 <template>
   <div v-if="hero && phone && audio" class="grid gap-6 xl:grid-cols-[2.06fr_1fr]">
     <section
@@ -98,3 +81,20 @@ const services = [
   <h2 class="mt-16 mb-6">Featured Products</h2>
   <ShopProductGrid :items="products.slice(4)" />
 </template>
+<script setup lang="ts">
+import { products, categories } from '~/data/catalog'
+import {
+  TruckIcon,
+  TrophyIcon,
+  CreditCardIcon,
+  ChatBubbleLeftRightIcon,
+} from '@heroicons/vue/24/outline'
+useHead({ title: 'Electronics store' })
+const [hero, phone, audio] = products
+const services = [
+  { icon: TruckIcon, title: 'Fastest delivery', detail: 'Delivery in 24 hours' },
+  { icon: TrophyIcon, title: '24 hours return', detail: '100% money-back guarantee' },
+  { icon: CreditCardIcon, title: 'Secure payment', detail: 'Your money is safe' },
+  { icon: ChatBubbleLeftRightIcon, title: 'Support 24/7', detail: 'Live contact and messages' },
+]
+</script>

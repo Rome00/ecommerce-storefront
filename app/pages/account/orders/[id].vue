@@ -1,11 +1,11 @@
+<template>
+  <div class="space-y-5">
+    <NuxtLink class="text-brand" to="/account/orders">← Order history</NuxtLink>
+    <h1 class="text-xl">Order details · Sample order</h1>
+    <ShopOrderTracking /><ShopSummary />
+  </div>
+</template>
 <script setup lang="ts">
 definePageMeta({ layout: 'account' })
 useHead({ title: 'Order details' })
 </script>
-<template>
-  <section class="panel space-y-6">
-    <h1>Order details</h1>
-    <!-- Static route shell -->
-    <div><NuxtLink class="text-brand" to="/products">Browse products →</NuxtLink></div>
-  </section>
-</template>
