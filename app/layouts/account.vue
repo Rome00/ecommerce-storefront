@@ -20,8 +20,36 @@
           class="px-6 py-3 hover:underline"
           >{{ label }}</NuxtLink
         >
+        <button
+          type="button"
+          :disabled="pending"
+          class="cursor-pointer px-6 py-3 text-left text-brand hover:underline"
+          @click="signOut"
+        >
+          {{ pending ? 'Signing out…' : 'Sign out' }}
+        </button>
+        <p v-if="failed" role="alert" class="px-6 text-red-700">Could not sign out. Try again.</p>
       </nav>
       <slot />
     </div>
   </NuxtLayout>
 </template>
+<script setup lang="ts">
+const auth = useAuthStore()
+const pending = ref(false)
+const failed = ref(false)
+async function signOut() {
+  if (pending.value) return
+  pending.value = true
+  failed.value = false
+  try {
+    await auth.logout()
+  } catch {
+    failed.value = true
+    return
+  } finally {
+    pending.value = false
+  }
+  await navigateTo('/login', { replace: true })
+}
+</script>

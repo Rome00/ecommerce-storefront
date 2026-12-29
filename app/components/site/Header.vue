@@ -33,7 +33,7 @@
             ><ShoppingCartIcon class="size-7"
           /></NuxtLink>
           <NuxtLink to="/wishlist" aria-label="Wishlist"><HeartIcon class="size-7" /></NuxtLink>
-          <NuxtLink to="/login" aria-label="Sign in"><UserIcon class="size-7" /></NuxtLink>
+          <NuxtLink to="/account" aria-label="My account"><UserIcon class="size-7" /></NuxtLink>
         </nav>
       </div>
     </div>

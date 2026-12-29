@@ -13,10 +13,13 @@
 </template>
 <script setup lang="ts">
 useHead({ title: 'Forgot password' })
+const api = useApi()
+
 
 const statusMessage = ref('')
 const errorMessage = ref('')
 const isSubmitting = ref(false)
+
 
 async function recoverPassword(values: Record<string, string>) {
   if (isSubmitting.value) return
@@ -33,6 +36,9 @@ async function recoverPassword(values: Record<string, string>) {
 
   try {
     // TODO: submit email via $api and set statusMessage.value.
+    await api.post(API_PATHS.AUTH.FORGOT_PASSWORD, {
+      email
+    })
   } catch (error) {
     errorMessage.value = error instanceof Error ? error.message : 'Could not send the reset link.'
   } finally {
