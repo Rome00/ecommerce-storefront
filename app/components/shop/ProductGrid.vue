@@ -4,6 +4,6 @@
   </div>
 </template>
 <script setup lang="ts">
-import type { Product } from '~/data/catalog'
-defineProps<{ items: Product[] }>()
+import type { CatalogCard } from '~/utils/catalog'
+defineProps<{ items: CatalogCard[] }>()
 </script>

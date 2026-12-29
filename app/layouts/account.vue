@@ -29,7 +29,10 @@
           {{ pending ? 'Signing out…' : 'Sign out' }}
         </button>
       </nav>
-      <slot />
+      <div class="min-w-0 space-y-6">
+        <EmailVerificationNotice />
+        <slot />
+      </div>
     </div>
   </NuxtLayout>
 </template>
